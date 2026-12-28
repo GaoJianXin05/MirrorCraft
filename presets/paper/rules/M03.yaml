@@ -1,0 +1,28 @@
+# M03: Yield expansion (paper, Figure 5).
+# Expanded and substituted outputs shorten collection, crafting and smelting routes.
+schema_version: "1.0"
+kind: mirror
+id: M03
+design_summary: >-
+  One trunk yields six matching planks; the diamond-pickaxe recipe yields a netherite pickaxe;
+  three sugar canes yield one book; each diamond-ore variant yields two diamonds and one lapis.
+selected_tasks: [iron_armor, diamond, enchantment]
+changes:
+  - op: recipe_output
+    target: [oak_planks, birch_planks, spruce_planks, jungle_planks, acacia_planks, dark_oak_planks, mangrove_planks]
+    params: {count: 6}
+    rationale: A trunk yields six matching planks instead of four.
+  # The paper also lets smelting or blasting raw iron yield two ingots. Minecraft 1.19 cooking
+  # recipes always produce one item, so that rule has no standard-datapack form and is omitted.
+  - op: recipe_output
+    target: diamond_pickaxe
+    params: {item: netherite_pickaxe}
+    rationale: The diamond-pickaxe recipe yields a netherite pickaxe.
+  - op: recipe_output
+    target: paper
+    params: {item: book, count: 1}
+    rationale: Three sugar canes yield one book.
+  - op: loot_replace
+    target: [blocks/diamond_ore, blocks/deepslate_diamond_ore]
+    params: {drops: [{item: diamond, count: 2}, {item: lapis_lazuli, count: 1}]}
+    rationale: Each diamond-ore variant yields two diamonds and one lapis lazuli.

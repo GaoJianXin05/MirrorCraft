@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mirrorcraft"
+version = "0.2.0.dev0"
+description = "Build paired Vanilla/Mirror Minecraft benchmarks with hidden rule changes."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+  {name = "Jianxin Gao"},
+  {name = "Beini Hu"},
+  {name = "Runze Li"},
+  {name = "Hongjian Fang"},
+  {name = "Wanli Peng"},
+]
+dependencies = [
+  "pydantic>=2.5",
+  "pyyaml>=6",
+  "click>=8.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+mirrorcraft = "mirrorcraft.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mirrorcraft"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

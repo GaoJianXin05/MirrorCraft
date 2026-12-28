@@ -1,0 +1,31 @@
+# M05: Route substitution (paper, Figure 5).
+# Pickaxe production becomes an ordered detour through hoes and furnace processing.
+schema_version: "1.0"
+kind: mirror
+id: M05
+design_summary: >-
+  The furnace recipe yields a blast furnace; iron- and diamond-pickaxe recipes yield their hoes;
+  smelting or blasting an iron hoe yields an iron pickaxe; blasting a diamond hoe yields a
+  diamond pickaxe.
+selected_tasks: [iron_armor, diamond, enchantment]
+changes:
+  - op: recipe_output
+    target: furnace
+    params: {item: blast_furnace}
+    rationale: The furnace recipe yields a blast furnace.
+  - op: recipe_output
+    target: iron_pickaxe
+    params: {item: iron_hoe}
+    rationale: The iron-pickaxe recipe yields an iron hoe.
+  - op: recipe_output
+    target: diamond_pickaxe
+    params: {item: diamond_hoe}
+    rationale: The diamond-pickaxe recipe yields a diamond hoe.
+  - op: process_output
+    target: iron_hoe
+    params: {result: iron_pickaxe, stations: [furnace, blast_furnace]}
+    rationale: Smelting or blasting an iron hoe yields an iron pickaxe instead of a nugget.
+  - op: process_output
+    target: diamond_hoe
+    params: {result: diamond_pickaxe, stations: [blast_furnace]}
+    rationale: Blasting a diamond hoe yields a diamond pickaxe (Vanilla has no such recipe).

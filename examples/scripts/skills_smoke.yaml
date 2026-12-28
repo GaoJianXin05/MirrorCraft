@@ -1,0 +1,125 @@
+# Exercise every skill once on a superflat world, with Vanilla expectations.
+#
+#   mirrorcraft --set server.level_type=minecraft:flat env run examples/scripts/skills_smoke.yaml
+#
+# Positions are relative to the body's block position when each server command runs.
+description: every skill on a flat world (Vanilla rules)
+steps:
+  - rcon: clear {player}
+  - rcon: give {player} oak_log 6
+  - rcon: give {player} stone_pickaxe
+  - rcon: give {player} raw_iron 2
+  - rcon: give {player} coal 2
+  - rcon: give {player} crafting_table
+  - rcon: give {player} furnace
+  - rcon: give {player} enchanting_table
+  - rcon: give {player} lapis_lazuli 3
+  - rcon: give {player} dirt 8
+  - rcon: give {player} wheat 6
+
+  # crafting: what the server produced, nothing predicted
+  - act: craft_grid
+    args: {station: inventory, grid: [[oak_log]]}
+    expect: {status: ok, produced: {oak_planks: 4}, consumed: {oak_log: 1}}
+  - act: craft_grid
+    args: {station: inventory, grid: [[oak_planks], [oak_planks]]}
+    expect: {status: ok, produced: {stick: 4}, consumed: {oak_planks: 2}}
+  - act: craft_grid
+    name: a grid with no recipe changes nothing
+    args: {station: inventory, grid: [[stick, oak_log]]}
+    expect: {status: no_result, produced: {}, consumed: {}}
+  - act: craft_grid
+    args: {station: inventory, grid: [[oak_log]]}
+    expect: {status: ok, produced: {oak_planks: 4}}
+  - act: craft_grid
+    name: 3x3 needs a crafting table
+    args: {station: crafting_table, grid: [[oak_planks, oak_planks, oak_planks], [null, stick, null], [null, stick, null]]}
+    expect: {status: station_unreachable, produced: {}, consumed: {}}
+  - act: place
+    args: {block: crafting_table}
+    expect: {status: ok, consumed: {crafting_table: 1}}
+  - act: craft_grid
+    args: {station: crafting_table, grid: [[oak_planks, oak_planks, oak_planks], [null, stick, null], [null, stick, null]]}
+    expect: {status: ok, produced: {wooden_pickaxe: 1}, consumed: {oak_planks: 3, stick: 2}}
+
+  # smelting with automatic fuel
+  - act: place
+    args: {block: furnace}
+    expect: {status: ok}
+  - act: smelt
+    args: {input: raw_iron, count: 2}
+    expect: {status: ok, produced: {iron_ingot: 2}, consumed: {raw_iron: 2, coal: 1}}
+  - act: smelt
+    name: nothing to smelt
+    args: {input: stick}
+    expect: {status: [no_result, no_fuel], produced: {}, consumed: {}}
+
+  # mining: tool rules come from the server's tags
+  - rcon: setblock {x+2} {y} {z} iron_ore
+  - act: mine
+    args: {block: iron_ore}
+    expect: {status: ok, produced: {raw_iron: 1}}
+  - rcon: setblock {x-2} {y} {z} obsidian
+  - act: mine
+    name: obsidian needs a diamond pickaxe
+    args: {block: obsidian}
+    expect: {status: needs_tool, produced: {}, consumed: {}}
+  - rcon: setblock {x-2} {y} {z} air
+  - act: mine
+    args: {block: diamond_ore}
+    expect: {status: no_target}
+
+  # enchanting with the preset's experience levels
+  - act: place
+    args: {block: enchanting_table}
+    expect: {status: ok}
+  - act: enchant
+    args: {item: stone_pickaxe, option: lowest}
+    expect: {status: ok, consumed: {lapis_lazuli: 1}}
+
+  # entities, drops, trading
+  - rcon: summon cow {x+3} {y} {z} {NoAI:1b}
+  - act: attack
+    args: {target: cow}
+    expect: {status: ok, produced_any: [beef, leather]}
+  - rcon: 'summon item {x+2} {y} {z} {Item:{id:"minecraft:apple",Count:3b}}'
+  - act: collect
+    args: {item: apple}
+    expect: {status: ok, produced: {apple: 3}}
+  - rcon: 'summon villager {x+2} {y} {z} {NoAI:1b,VillagerData:{profession:"minecraft:farmer",level:2,type:"minecraft:plains"},Offers:{Recipes:[{buy:{id:"minecraft:wheat",Count:2b},sell:{id:"minecraft:emerald",Count:1b},maxUses:10,rewardExp:0b}]}}'
+  - act: trade
+    args: {give: wheat, get: emerald, count: 2}
+    expect: {status: ok, produced: {emerald: 2}, consumed: {wheat: 4}}
+  - act: trade
+    name: offers that do not exist are not revealed
+    args: {give: wheat, get: diamond}
+    expect: {status: no_result, produced: {}, consumed: {}}
+  - rcon: summon cow {x+20} {y} {z} {NoAI:1b}
+  - act: explore
+    args: {target: cow}
+    expect: {status: ok}
+
+  # movement and misc
+  - act: prepare_access
+    args: {target: crafting_table}
+    expect: {status: ok}
+  - act: equip
+    args: {item: stone_pickaxe}
+    expect: {status: ok, produced: {}, consumed: {}}
+  - act: equip
+    args: {item: diamond_pickaxe}
+    expect: {status: missing_input}
+  - act: ascend
+    args: {height: 2}
+    expect: {status: ok, consumed: {dirt: 2}}
+  - act: ascend
+    args: {height: 0}
+    expect: {status: ok}
+  - act: wait
+    args: {ticks: 20}
+    expect: {status: ok}
+  - act: mine
+    name: bad arguments come back as a status
+    args: {block: iron_ore, count: 9}
+    expect: {status: invalid_args}
+  - observe: true

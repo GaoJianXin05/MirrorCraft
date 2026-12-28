@@ -1,0 +1,31 @@
+# M04: Compressed resource drops (paper, Figure 5).
+# Mining yields compressed resources that crafting unpacks into ordinary task inputs; cows
+# create a direct bookshelf route.
+schema_version: "1.0"
+kind: mirror
+id: M04
+design_summary: >-
+  Coal, iron, diamond and lapis ore variants drop a coal block, raw-iron block, diamond block and
+  lapis block; cows drop one to two leather, one to three beef and one bookshelf.
+selected_tasks: [iron_armor, diamond, enchantment]
+changes:
+  - op: loot_replace
+    target: [blocks/coal_ore, blocks/deepslate_coal_ore]
+    params: {item: coal_block}
+    rationale: Coal ore drops a coal block.
+  - op: loot_replace
+    target: [blocks/iron_ore, blocks/deepslate_iron_ore]
+    params: {item: raw_iron_block}
+    rationale: Iron ore drops a raw-iron block.
+  - op: loot_replace
+    target: [blocks/diamond_ore, blocks/deepslate_diamond_ore]
+    params: {item: diamond_block}
+    rationale: Diamond ore drops a diamond block.
+  - op: loot_replace
+    target: [blocks/lapis_ore, blocks/deepslate_lapis_ore]
+    params: {item: lapis_block}
+    rationale: Lapis ore drops a lapis block.
+  - op: loot_replace
+    target: entities/cow
+    params: {drops: [{item: leather, count: {min: 1, max: 2}}, {item: beef, count: {min: 1, max: 3}}, {item: bookshelf, count: 1}]}
+    rationale: Cows drop one to two leather, one to three beef and one bookshelf.

@@ -1,0 +1,30 @@
+# M06: Byproduct redistribution (paper, Figure 5).
+# Paper, lapis, obsidian and sticks become byproducts of ordinary gathering.
+schema_version: "1.0"
+kind: mirror
+id: M06
+design_summary: >-
+  Each trunk drops four matching planks and two sticks; iron ore adds one paper; diamond ore adds
+  one lapis lazuli; lapis ore adds two obsidian; cows keep their drops and add two paper.
+selected_tasks: [iron_armor, diamond, enchantment]
+changes:
+  - op: loot_replace
+    target: [blocks/oak_log, blocks/birch_log, blocks/spruce_log, blocks/jungle_log, blocks/acacia_log, blocks/dark_oak_log, blocks/mangrove_log]
+    params: {drops: [{item: "{prefix}_planks", count: 4}, {item: stick, count: 2}]}
+    rationale: Breaking a trunk drops four matching planks and two sticks.
+  - op: loot_extra
+    target: blocks/iron_ore
+    params: {item: paper}
+    rationale: Iron ore also drops one paper.
+  - op: loot_extra
+    target: blocks/diamond_ore
+    params: {item: lapis_lazuli}
+    rationale: Diamond ore also drops one lapis lazuli.
+  - op: loot_extra
+    target: blocks/lapis_ore
+    params: {item: obsidian, count: 2}
+    rationale: Lapis ore also drops two obsidian.
+  - op: loot_extra
+    target: entities/cow
+    params: {item: paper, count: 2}
+    rationale: Cows keep their usual drops and add two paper.

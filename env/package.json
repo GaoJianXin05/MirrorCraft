@@ -1,0 +1,21 @@
+{
+  "name": "mirrorcraft-env",
+  "version": "0.2.0-dev",
+  "private": true,
+  "license": "MIT",
+  "description": "MirrorCraft Mineflayer body, exposed to Python over newline-delimited JSON-RPC on stdio.",
+  "main": "src/main.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "minecraft-data": "^3.83.0",
+    "mineflayer": "^4.23.0",
+    "mineflayer-pathfinder": "^2.4.5"
+  }
+}

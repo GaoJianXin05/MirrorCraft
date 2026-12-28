@@ -1,0 +1,84 @@
+# Preset: the setup of the MirrorCraft paper (arXiv 2607.29218v2).
+#
+# This is one example configuration, not a requirement: every value here can be
+# changed or overridden to build a different benchmark. Sections for worlds, rule
+# suites, tasks, agents and models are added as those modules land.
+#
+# Use:  mirrorcraft -c presets/paper/config.yaml config show
+
+name: mirrorcraft-paper-v2
+
+minecraft:
+  version: "1.19"          # Minecraft Java 1.19.0 (pack format 10)
+
+controls:                  # Appendix D "World and execution controls", Appendix I
+  difficulty: peaceful
+  time: 6000               # fixed at noon
+  freeze_time: true
+  weather: clear
+  freeze_weather: true
+  gamerules:
+    doPatrolSpawning: false
+    doTraderSpawning: false
+    doInsomnia: false
+  effects:                 # Haste, Speed, Resistance, Strength for every agent.
+    # The paper does not state the effect levels; amplifier 0 (level I) is a placeholder.
+    - {id: "minecraft:haste", amplifier: 0}
+    - {id: "minecraft:speed", amplifier: 0}
+    - {id: "minecraft:resistance", amplifier: 0}
+    - {id: "minecraft:strength", amplifier: 0}
+  xp_level: 100            # agents start at experience level 100
+
+env:
+  body:                    # options of the shared Mineflayer body (see `mirrorcraft env options`)
+    observe_blocks: [log, stone, coal_ore, iron_ore, deepslate_iron_ore, diamond_ore,
+                     deepslate_diamond_ore, lapis_ore, deepslate_lapis_ore, obsidian, water, lava,
+                     sugar_cane, crafting_table, furnace, enchanting_table]
+
+llm:                       # Section 4.1: temperature 0.7, at most 2,048 tokens
+  temperature: 0.7
+  max_tokens: 2048
+
+episode:                   # semantic-action budgets per task
+  default_budget: 50
+  budgets:
+    iron_armor: 50
+    diamond: 50
+    enchantment: 75
+
+rules:                     # static construction checks (Appendix F.3)
+  policy:
+    min_changes: 1
+    max_changes: 12
+    warn_route_ratio: [0.75, 2.0]   # shortcuts/scarcity are flagged for the Judge, not rejected
+
+suite:                     # rule-intervention construction (Appendix F, kind=mirror)
+  # The paper's six rule suites M01-M06 are each paired with every Vanilla world (6 x 10 = 60
+  # Mirror worlds). presets/paper/rules/M0*.yaml encode Figure 5 as manifests:
+  #   mirrorcraft -c presets/paper/config.yaml suite add presets/paper/rules/*.yaml
+  # or regenerate suites with the Designer/Judge loop:
+  #   mirrorcraft -c presets/paper/config.yaml suite build
+  id: paper-v2
+  id_format: "M{index:02d}"
+  mirrors: 6
+  tasks: [iron_armor, diamond, enchantment]
+  designer: llm
+  judge: llm
+  seed_spec: sampler       # F.1: start from a complete seed-based sampler specification
+  min_changes: 2           # F.5: prefer two to six interpretable changes
+  max_changes: 6
+  max_rounds: 3
+  max_sessions: 3
+  themes:                  # one design theme per rule suite (Figure 5)
+    - "Quantity scarcity: lower yields add gathering and repeated processing to familiar crafting and smelting routes."
+    - "Byproduct shortcuts (explicitly requested): task resources become byproducts or substituted outputs, exposing useful noncanonical routes."
+    - "Yield expansion (explicitly requested): expanded and substituted outputs shorten collection, crafting and smelting routes."
+    - "Compressed resource drops: mining yields compressed resources that crafting unpacks into ordinary task inputs."
+    - "Route substitution: tool production becomes an ordered detour through other items and furnace processing."
+    - "Byproduct redistribution: task inputs become byproducts of ordinary gathering."
+  llm:                     # F.1: Designer and Judge used GPT-5.6 Sol (API model gpt-5.6-sol)
+    provider: openai-compatible
+    base_url: "https://api.openai.com/v1"
+    model: gpt-5.6-sol
+    api_key_env: OPENAI_API_KEY
+    max_tokens: 4096       # not stated in the paper; Designer specs can exceed 2,048 tokens

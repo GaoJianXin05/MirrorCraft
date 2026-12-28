@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use MirrorCraft, please cite the paper below."
+title: "MirrorCraft"
+type: software
+license: MIT
+authors:
+  - family-names: Gao
+    given-names: Jianxin
+  - family-names: Hu
+    given-names: Beini
+  - family-names: Li
+    given-names: Runze
+  - family-names: Fang
+    given-names: Hongjian
+  - family-names: Peng
+    given-names: Wanli
+preferred-citation:
+  type: article
+  title: "MirrorCraft: Paired Evaluation under Hidden Rule Changes in Minecraft"
+  authors:
+    - family-names: Gao
+      given-names: Jianxin
+    - family-names: Hu
+      given-names: Beini
+    - family-names: Li
+      given-names: Runze
+    - family-names: Fang
+      given-names: Hongjian
+    - family-names: Peng
+      given-names: Wanli
+  journal: "arXiv preprint"
+  year: 2026
+  url: "https://arxiv.org/abs/2607.29218"
+  identifiers:
+    - type: other
+      value: "arXiv:2607.29218"
+      description: "arXiv identifier"
+  notes: "Accepted to the Findings track of AAMAS 2027."

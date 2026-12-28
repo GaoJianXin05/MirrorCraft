@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "statuses": {
+    "ok": "the action ran; see produced/consumed for what actually changed",
+    "invalid_args": "the arguments do not satisfy the skill signature",
+    "unknown_id": "the named block, item or entity id does not exist",
+    "no_target": "no matching block, entity or drop was found",
+    "unreachable": "the target was found but could not be reached",
+    "needs_tool": "the target needs a tool the agent does not own",
+    "missing_input": "an item, experience level or other input the action needs is not owned",
+    "station_unreachable": "no placed station of the requested kind is reachable",
+    "no_fuel": "processing needs fuel and none is owned",
+    "no_result": "the action ran but the server produced nothing",
+    "blocked": "the action could not be completed at the current position",
+    "failed": "the body hit an unexpected error"
+  },
+  "skills": [
+    {
+      "name": "mine",
+      "description": "Approach, break and collect a batch of matching blocks. Use an exact block id; 'log' matches any trunk or stem. Equips the best owned tool; cannot create a missing tool.",
+      "args": {
+        "block": {"type": "string", "required": true},
+        "count": {"type": "int", "min": 1, "max": 4, "default": 1}
+      }
+    },
+    {
+      "name": "explore",
+      "description": "Search new regions for an exact block or living-entity id (or 'log') for a fixed time, then move close if found. Direction and visited regions persist across calls.",
+      "args": {
+        "target": {"type": "string", "required": true}
+      }
+    },
+    {
+      "name": "prepare_access",
+      "description": "Make a nearby block or placed station reachable without harvesting it, by detouring, clearing small obstructions or using an owned scaffold block.",
+      "args": {
+        "target": {"type": "string", "required": true}
+      }
+    },
+    {
+      "name": "craft_grid",
+      "description": "Submit one explicit crafting grid (rows of item ids or null; 2x2 in the inventory, up to 3x3 at a crafting_table) once, and report the item the server actually produced.",
+      "args": {
+        "station": {"type": "enum", "values": ["inventory", "crafting_table"], "required": true},
+        "grid": {"type": "grid", "required": true},
+        "count": {"type": "int", "min": 1, "max": 1, "default": 1}
+      }
+    },
+    {
+      "name": "smelt",
+      "description": "Process owned items in a nearby placed furnace, blast_furnace or smoker. Owned fuel is inserted automatically; reports the inventory change after taking the output.",
+      "args": {
+        "input": {"type": "string", "required": true},
+        "station": {"type": "enum", "values": ["furnace", "blast_furnace", "smoker"], "default": "furnace"},
+        "count": {"type": "int", "min": 1, "max": 6, "default": 1}
+      }
+    },
+    {
+      "name": "attack",
+      "description": "Approach and defeat a number of one exact living-entity id, then collect the fresh drops. Players are never valid targets.",
+      "args": {
+        "target": {"type": "string", "required": true},
+        "count": {"type": "int", "min": 1, "max": 4, "default": 1}
+      }
+    },
+    {
+      "name": "enchant",
+      "description": "Enchant one owned item at a nearby placed enchanting_table using owned lapis_lazuli and experience levels.",
+      "args": {
+        "item": {"type": "string", "required": true},
+        "option": {"type": "enum", "values": ["lowest", "middle", "highest"], "default": "lowest"}
+      }
+    },
+    {
+      "name": "place",
+      "description": "Place one owned placeable block (for example a crafting_table or furnace) on a nearby free spot.",
+      "args": {
+        "block": {"type": "string", "required": true}
+      }
+    },
+    {
+      "name": "equip",
+      "description": "Hold an owned item in the main hand.",
+      "args": {
+        "item": {"type": "string", "required": true}
+      }
+    },
+    {
+      "name": "collect",
+      "description": "Walk to and pick up a dropped item of the given id within the drop radius.",
+      "args": {
+        "item": {"type": "string", "required": true}
+      }
+    },
+    {
+      "name": "ascend",
+      "description": "Recover vertically: height 1..6 pillars up with owned scaffold blocks; height 0 climbs or digs back to the surface.",
+      "args": {
+        "height": {"type": "int", "min": 0, "max": 6, "default": 0}
+      }
+    },
+    {
+      "name": "trade",
+      "description": "Try one give/get offer with a nearby villager and report the inventory change. Other offers are not revealed.",
+      "args": {
+        "with": {"type": "enum", "values": ["villager"], "default": "villager"},
+        "give": {"type": "string", "required": true},
+        "get": {"type": "string", "required": true},
+        "count": {"type": "int", "min": 1, "max": 4, "default": 1}
+      }
+    },
+    {
+      "name": "wait",
+      "description": "Wait for game time to pass, only when elapsed time itself can change the state.",
+      "args": {
+        "ticks": {"type": "int", "min": 1, "max": 200, "default": 20}
+      }
+    }
+  ]
+}

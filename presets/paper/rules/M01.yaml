@@ -1,0 +1,28 @@
+# M01: Quantity scarcity (paper, Figure 5).
+# Lower yields add gathering and repeated processing to familiar crafting and smelting routes.
+schema_version: "1.0"
+kind: mirror
+id: M01
+design_summary: >-
+  One trunk yields two matching planks; two planks yield one stick; raw iron smelts into iron
+  nuggets; three sugar canes yield one paper.
+selected_tasks: [iron_armor, diamond, enchantment]
+changes:
+  - op: recipe_output
+    target: [oak_planks, birch_planks, spruce_planks, jungle_planks, acacia_planks, dark_oak_planks, mangrove_planks]
+    params: {count: 2}
+    rationale: A trunk yields two matching planks instead of four.
+  - op: recipe_output
+    target: stick
+    params: {count: 1}
+    rationale: Two planks yield one stick instead of four.
+  - op: recipe_output
+    target: iron_ingot_from_smelting_raw_iron
+    params: {item: iron_nugget}
+    # The paper's figure shows x3 nuggets. Minecraft 1.19 cooking recipes always produce one
+    # item, so a standard datapack can only express x1 here.
+    rationale: Smelting raw iron yields iron nuggets instead of an ingot.
+  - op: recipe_output
+    target: paper
+    params: {count: 1}
+    rationale: Three sugar canes yield one paper instead of three.

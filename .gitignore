@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
+
+# Node
+node_modules/
+
+# Runtime output
+runs/
+logs/
+.cache/
+
+# Secrets
+.env
+
+# Local reference material (not part of the toolkit)
+/2607.29218v2.pdf
